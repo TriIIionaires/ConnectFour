@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <unistd.h>
+#include "select_column.h"
+#include "key_input.h"
+#include "print_grid.h"
+
+#define INVERT "\033[7m"
+
+static int cursor_col = 3; // start in the middle
+
+static void print_key(const char *label, int highlighted) {
+    printf("%s %s " RESET "  ", highlighted ? INVERT : "", label);
+}
+
+// shows the keys under the legend, highlights the one pressed
+static void draw_keys(int pressed) {
+    printf("\0337");                          // save cursor
+    printf("\033[1A\r\033[2K  ");             // go up one line and clear it
+
+    print_key("← Left", pressed == KEY_LEFT);
+    print_key("→ Right", pressed == KEY_RIGHT);
+    print_key("↵ Enter", pressed == KEY_ENTER);
+
+    printf("\0338");                          // restore cursor
+    fflush(stdout);
+}
+
+// draws the chip above the board (or clears it)
+static void draw_cursor(int player, int show) {
+    printf("\0337");                          // save cursor
+    printf("\033[%dA\r\033[2K", GRID_LINES);  // go to the top of the board and clear the line
+
+    if (show)
+        printf("\033[%dC%s●" RESET, 4 + 4 * cursor_col, player == 1 ? RED : YELLOW);
+
+    printf("\0338");                          // restore cursor
+    fflush(stdout);
+}
+
+int select_column(int player) {
+    draw_keys(KEY_UNKNOWN);
+
+    while (1) {
+        draw_cursor(player, 1);
+        int key = read_key();
+
+        if (key == KEY_LEFT)  cursor_col = (cursor_col + 6) % 7; // wrap around
+        if (key == KEY_RIGHT) cursor_col = (cursor_col + 1) % 7;
+
+        if (key == KEY_SPACE) key = KEY_ENTER;
+
+        if (key == KEY_LEFT || key == KEY_RIGHT || key == KEY_ENTER) {
+            draw_cursor(player, 1);
+            draw_keys(key);                   // flash the key
+            usleep(150000);
+            draw_keys(KEY_UNKNOWN);
+        }
+
+        if (key == KEY_ENTER) {
+            draw_cursor(player, 0);
+            return cursor_col;
+        }
+
+        if (key == KEY_QUIT) {
+            draw_cursor(player, 0);
+            return -1;
+        }
+    }
+}
