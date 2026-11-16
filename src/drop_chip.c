@@ -18,7 +18,7 @@ int drop_chip(int grid[6][7], int drop_col, int player) {
         printf("\033[%dA", GRID_LINES);     // move back to the top of the board
         print_grid(grid);                   // redraw it over the previous frame
         fflush(stdout);
-        usleep(600000);                      // 600 ms per row
+        usleep(300000);                      // 300 ms per row
     }
 
     return i - 1;                           // -1 if the column was already full

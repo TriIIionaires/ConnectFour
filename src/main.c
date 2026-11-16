@@ -7,6 +7,7 @@
 #include "print_grid.h"
 #include "input.h"
 #include "drop_chip.h"
+#include "select_column.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -30,10 +31,10 @@ int main() {
     print_grid(grid);
 
     while (1) {
-        printf("Player %d: pick a column (1-7), q to quit: ", player);
+        printf("Player %d: pick a column, q to quit: ", player);
         fflush(stdout);                      // the prompt has no newline, so flush it
 
-        int col = read_column();             // 0-6, or -1 to quit
+        int col = select_column(player);     // 0-6, or -1 to quit
         printf("\r\033[2K");                 // erase the prompt line
         if (col < 0) break;                  // q pressed (or input closed)
 
