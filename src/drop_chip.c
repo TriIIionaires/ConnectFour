@@ -1,3 +1,5 @@
+// Anden Beers, Jadon Malvar, Joshua Ngo, Manraj Singh, Sam Bawa
+
 #include <stdio.h>
 #include <unistd.h>
 #include "drop_chip.h"

@@ -1,3 +1,5 @@
+// Anden Beers, Jadon Malvar, Joshua Ngo, Manraj Singh, Sam Bawa
+
 #include "check_grid.h"
 
 int check_grid(int grid[6][7], int origin_row, int origin_col) {
