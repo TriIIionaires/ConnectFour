@@ -14,6 +14,6 @@ int isFrozenFor(const Grid *grid, int col, int player);
 // call this when a player finishes their turn
 void tickFreeze(Grid *grid, int playerWhoMoved);
 // this animates freeze so that it easier to tell which column is frozen
-void animateFreeze(const Grid *grid);
+void animateFreeze(Grid *grid);
 
 #endif
