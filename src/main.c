@@ -127,6 +127,7 @@ int main() {
 if(!playAgain)
     break;
 
+animateReset(&grid);
 printf("\nPlay again? (y/n): ");
 fflush(stdout);
 
