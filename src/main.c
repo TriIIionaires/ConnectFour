@@ -23,7 +23,7 @@ int main() {
 
     int playAgain = 1;
     while (playAgain) {
-    printf("\033[2J\033[H"); // clear terminal
+        printf("\033[2J\033[H"); // clear terminal
 
     // 0 = empty, 1 = red disc, 2 = yellow disc
     Grid grid = {0};
@@ -140,6 +140,7 @@ if(!playAgain)
     break;
 
 animateReset(&grid);
+printf("\r\033[2K");
 printf("\nPlay again? (y/n): ");
 fflush(stdout);
 
