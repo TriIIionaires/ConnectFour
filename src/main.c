@@ -49,7 +49,6 @@ int main() {
     // 0 = empty, 1 = red disc, 2 = yellow disc
     Grid grid = {{0}, 6, 7};
     int player = 1;
-    int moves = 0;
     print_grid(&grid);
 
     while (1) {
@@ -76,16 +75,6 @@ int main() {
                 player++;
             else 
                 player--;
-        }
-
-        moves++;
-
-        if (moves == 4 || moves == 8) {
-            gravityFlip(&grid, COUNTERCLOCKWISE);
-            printf("\033[2J\033[H");
-            print_grid(&grid);
-            fflush(stdout);
-            usleep(200000);
         }
     }
     
