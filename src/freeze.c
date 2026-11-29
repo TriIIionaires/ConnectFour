@@ -1,5 +1,8 @@
 #include "main.h"
 #include "freeze.h"
+#include <stdio.h>
+#include <unistd.h>
+#include "print_grid.h"
 
 #define noCol -1
 
