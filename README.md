@@ -9,7 +9,7 @@
 - Manraj Singh
 
 ## Purpose
-The purpose of creating Connect Four in C is to showcase our C programming knowledge in a fun and challenging way using arrays, input and output, and functions. Connect Four is universal enough to allow us to focus on programming instead of the build specifications. This project will help us demonstrate how to solve real-world problems involving design, edge case checking, and testing.
+The purpose of creating Connect Four in C is to showcase our C programming knowledge in a fun and challenging way using arrays, input and output, structs, pointers, and functions. Connect Four is universal enough to allow us to focus on programming instead of the build specifications. This project will help us demonstrate how to solve real-world problems involving design, edge case checking, and testing.
 
 ## Running the Project
 1. Clone the repository to a directory on your machine.
