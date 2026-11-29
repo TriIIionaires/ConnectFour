@@ -1,101 +1,78 @@
 #include <stdio.h>
 #include <ctype.h>
+#include "main.h"
+#include "rotate.h"
 
-#define EMPTY  ' '
-#define maxDim 7
+#define EMPTY 0
 
-typedef struct {
-  char cells[maxDim][maxDim];
-  int rows;
-  int cols;
-} Board;
-
-typedef enum {
-  CLOCKWISE, COUNTERCLOCKWISE
-} flipDirection;
-
-void applyGravity(Board *b) {
-  for (int c = 0; c < b->cols; c++) {
-    int write = b->rows - 1;
-    for (int r = b->rows - 1; r >= 0; r--) {
-      if (b->cells[r][c] != EMPTY) {
-        char piece = b->cells[r][c];
-        b->cells[r][c] = EMPTY;
-        b->cells[write][c] = piece;
-        write--;
-      }
+void applyGravity(Grid *grid) {
+    for (int c = 0; c < grid->cols; c++) {
+        int write = grid->rows -1;
+        for (int r = grid->rows - 1; r >= 0; r--) {
+            if (grid->cells[r][c] != EMPTY) {
+                char piece = grid->cells[r][c];
+                grid->cells[r][c] = EMPTY;
+                grid->cells[write][c] = piece;
+                write--;
+            }
+        }
     }
-  }
 }
 
-void rotateBoard(Board *b, flipDirection dir) {
-  char tmp[maxDim][maxDim];
+void rotateBoard(Grid *grid, flipDirection dir) {
+    int tmp[7][7];
 
-  for (int r = 0; r < b->rows; r++) {
-    for (int c = 0; c < b->cols; c++) {
-      if (dir == CLOCKWISE) {
-        tmp[c][b->rows - 1 - r] = b->cells[r][c];
-      } else {
-        tmp[b->cols - 1 - c][r] = b->cells[r][c];
-      }
+    for (int r = 0; r < grid->rows; r++) {
+        for (int c = 0; c < grid->cols; c++) {
+            if (dir == CLOCKWISE) {
+                tmp[c][grid->rows - 1 - r] = grid->cells[r][c];
+            } else {
+                tmp[grid->cols - 1 - c][r] = grid->cells[r][c];
+            }
+        }
     }
-  }
 
-  int oldRows = b->rows;
-  b->rows = b->cols;
-  b->cols = oldRows;
+    int oldRows = grid->rows;
+    grid->rows = grid->cols;
+    grid->cols = oldRows;
 
-  // copy the rotated result back into the board
-  for (int r = 0; r < b->rows; r++) {
-    for (int c = 0; c < b->cols; c++) {
-      b->cells[r][c] = tmp[r][c];
+    // copy the rotated result back into the board
+    for (int r = 0; r < grid->rows; r++) {
+        for (int c = 0; c < grid->cols; c++) {
+            grid->cells[r][c] = tmp[r][c];
+        }
     }
-  }
 }
 
-void gravityFlip(Board *b, flipDirection dir) {
-  rotateBoard(b, dir);
-  applyGravity(b);
-}
-
-void printBoard(const Board *b) {
-  printf("(%d rows x %d cols)\n", b->rows, b->cols);
-  for (int r = 0; r < b->rows; r++) {
-    for (int c = 0; c < b->cols; c++) {
-      printf("| %c ", b->cells[r][c]);
-    }
-    printf("|\n");
-  }
-  for (int c = 0; c < b->cols; c++) {
-    printf("  %d ", c + 1);
-  }
-  printf("\n\n");
+void gravityFlip(Grid *grid, flipDirection dir) {
+    rotateBoard(grid, dir);
+    applyGravity(grid);
 }
 
 int askDirection(flipDirection *dir) {
-  char choice;
+    char choice;
 
-  while (1) {
-    printf("Flipping Direction (R = Clockwise; L = Counterclockwise; Q = quit): ");
-    if (scanf(" %c", &choice) != 1) {
-      return 0;
-    }
-    choice = (char)toupper((unsigned char)choice);
+    while (1) {
+        printf("Flipping Direction (R = Clockwise; L = Counterclockwise; Q = quit): ");
+        if (scanf(" %c", &choice) != 1) {
+            return 0;
+        }
+        choice = (char)toupper((unsigned char)choice);
 
-    if (choice == 'R') {
-      *dir = CLOCKWISE;
-      return 1;
-    }
-    if (choice == 'L') {
-      *dir = COUNTERCLOCKWISE;
-      return 1;
-    }
-    if (choice == 'Q') {
-      return 0;
-    }
+        if (choice == 'R') {
+            *dir = CLOCKWISE;
+            return 1;
+        }
+        if (choice == 'L') {
+            *dir = COUNTERCLOCKWISE;
+            return 1;
+        }
+        if (choice == 'Q') {
+            return 0;
+        }
 
-    printf("Invalid choice\n");
-  }
+        printf("Invalid choice\n");
+    }
 }
 
 #ifdef abilityTest

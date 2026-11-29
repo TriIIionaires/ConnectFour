@@ -1,53 +1,36 @@
 #include <stdio.h>
-#define EMPTY ' '
-#define maxDim 7
+#include "main.h"
+#include "popout.h"
 
-typedef struct{
-  char cells[maxDim][maxDim];
-  int rows;
-  int cols;
-} Board;
+#define EMPTY 0
 
 //every piece falls to the bottom of its column
-void applyGravity(Board *b){
-  for(int c = 0; c < b->cols; c++){
-    int write = b->rows -1;
-    for(int r = b->rows - 1; r >= 0; r--){
-      if(b->cells[r][c] != EMPTY){
-	char piece = b->cells[r][c];
-	b->cells[r][c] = EMPTY;
-	b->cells[write][c] = piece;
-	write--;
-      }
+void applyGravity1(Grid *grid) {
+    for (int c = 0; c < grid->cols; c++) {
+        int write = grid->rows -1;
+        for (int r = grid->rows - 1; r >= 0; r--) {
+            if (grid->cells[r][c] != EMPTY) {
+                char piece = grid->cells[r][c];
+                grid->cells[r][c] = EMPTY;
+                grid->cells[write][c] = piece;
+                write--;
+            }
+        }
     }
-  }
 }
 //removes the disc in the bottom row
 //the column above falls down. Returns 1 on success, 0 if not allowed
-int popOut(Board *b, int col){
-  if(col < 0 || col >= b->cols){
-    return 0;
-  }
-  int bottom = b->rows - 1;
-  if(b->cells[bottom][col] == EMPTY){ //checks if their is anything to remove
-    return 0;
-  }
-  b->cells[bottom][col] = EMPTY;
-  applyGravity(b);
-  return 1;
-}
-
-void printBoard(const Board *b) {
-  for (int r = 0; r < b->rows; r++) {
-    for (int c = 0; c < b->cols; c++) {
-      printf("| %c ", b->cells[r][c]);
+int popOut(Grid *grid, int col) {
+    if (col < 0 || col >= grid->cols) {
+        return 0;
     }
-    printf("|\n");
-  }
-  for (int c = 0; c < b->cols; c++) {
-    printf("  %d ", c + 1);
-  }
-  printf("\n\n");
+    int bottom = grid->rows - 1;
+    if (grid->cells[bottom][col] == EMPTY) { //checks if their is anything to remove
+        return 0;
+    }
+    grid->cells[bottom][col] = EMPTY;
+    applyGravity1(grid);
+    return 1;
 }
 
 #ifdef abilityTest
