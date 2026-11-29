@@ -21,15 +21,15 @@ static void handle_sigint(int sig) {
 }
 
 void enable_raw_mode(void) {
-    tcgetattr(STDIN_FILENO, &orig_term);     // save current settings
+    tcgetattr(STDIN_FILENO, &orig_term); // save current settings
     term_saved = 1;
-    atexit(restore_terminal);                // restore on normal exit
-    signal(SIGINT, handle_sigint);           // restore on Ctrl+C
+    atexit(restore_terminal); // restore on normal exit
+    signal(SIGINT, handle_sigint); // restore on Ctrl+C
 
     struct termios raw = orig_term;
-    raw.c_lflag &= ~(ICANON | ECHO);         // no waiting for Enter, no echo
-    raw.c_cc[VMIN]  = 1;                     // read() returns after 1 character
-    raw.c_cc[VTIME] = 0;                     // no timeout
+    raw.c_lflag &= ~(ICANON | ECHO); // no waiting for Enter, no echo
+    raw.c_cc[VMIN]  = 1; // read() returns after 1 character
+    raw.c_cc[VTIME] = 0; // no timeout
     tcsetattr(STDIN_FILENO, TCSANOW, &raw);
 }
 

@@ -10,73 +10,74 @@
 #include "input.h"
 #include "drop_chip.h"
 #include "select_column.h"
-#include "popout.h"
-#include "rotate.h"
+#include "freeze.h"
+#include "ability.h"
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
 
-
-
 int main() {
-    int abilityP1;
-    int abilityP2;
-
-    printf("---------- ABILITIES ----------\n1) Rotate grid\n2) Pop column\n3) Freeze column\n");
-
-    while (1) {
-        printf("Player 1 select your ability: ");
-        scanf("%d", &abilityP1);
-
-        if (abilityP1 >= 1 && abilityP1 <= 3) break;
-        
-        printf("Invalid option. Enter an integer between 1 and 3.\n");
-    }
-
-    while (1) {
-        printf("Player 2 select your ability: ");
-        scanf("%d", &abilityP2);
-
-        if (abilityP2 >= 1 && abilityP2 <= 3) break;
-
-        printf("Invalid option. Enter an integer between 1 and 3.\n");
-    }
-
     enable_raw_mode();
     printf("\033[2J\033[H"); // clear terminal
 
     // 0 = empty, 1 = red disc, 2 = yellow disc
-    Grid grid = {{0}, 6, 7};
+    Grid grid = {.rows = 6, .cols = 7};
+    clearFreeze(&grid);
+
+    int used[2][ABILITY_COUNT] = {{0}}; // which powerups each player has spent
+    const char *message = ""; // shown once in front of the next prompt
     int player = 1;
     print_grid(&grid);
 
     while (1) {
-        printf("Player %d: pick a column, q to quit: ", player);
-        fflush(stdout);                      // the prompt has no newline, so flush it
+        if (grid.frozenTurnsLeft > 0 && grid.frozenFor == player)
+            printf("[Col %d frozen] ", grid.frozenCol + 1);
+        printf("%sPlayer %d: pick column (P powerup, q quit): ", message, player);
+        fflush(stdout); // the prompt has no newline, so flush it
+        message = "";
 
-        int col = select_column(&grid, player);     // 0-6, or -1 to quit
-        printf("\r\033[2K");                 // erase the prompt line
-        if (col < 0) break;                  // q pressed (or input closed)
+        int col = select_column(&grid, player); // column, SELECT_QUIT, or SELECT_POWER
+        printf("\r\033[2K"); // erase the prompt line
 
-        int row = drop_chip(&grid, col + 1, player);
-        tcflush(STDIN_FILENO, TCIFLUSH);     // discard keys pressed during the animation
-        if (row < 0) continue;               // column full, ask again
+        if (col == SELECT_POWER) {
+            int turn_used = use_ability(&grid, player, used[player - 1], &message);
+            tcflush(STDIN_FILENO, TCIFLUSH);
+            if (!turn_used) continue; // backed out, same player goes again
 
-        int result = check_grid(&grid, row, col); // 1 = win, 0 = draw, -1 = nothing
-        if (result == 1) { // check win condition
-            printf("         Player %d wins!\n", player);
-            break;
-        } else if (result == 0) {
-            printf("           Draw game!\n");
-            break;
-        } else { // switch turns
-            if (player == 1)
-                player++;
-            else 
-                player--;
+            // TODO: check the entire grid
+        } else {
+            if (col < 0) break; // q pressed (or input closed)
+
+            if (isFrozenFor(&grid, col, player)) {
+                message = "Frozen! ";
+                continue;
+            }
+
+            int row = drop_chip(&grid, col + 1, player);
+            tcflush(STDIN_FILENO, TCIFLUSH); // discard keys pressed during the animation
+            if (row < 0) { // column full, ask again
+                message = "Column full! ";
+                continue;
+            }
+
+            int result = check_grid(&grid, row, col); // 1 = win, 0 = draw, -1 = nothing
+            if (result == 1) { // check win condition
+                printf("         Player %d wins!\n", player);
+                break;
+            } else if (result == 0) {
+                printf("           Draw game!\n");
+                break;
+            }
         }
+
+        // switch turns
+        tickFreeze(&grid, player);
+        if (player == 1)
+            player++;
+        else
+            player--;
     }
-    
+
     return 0;
 }

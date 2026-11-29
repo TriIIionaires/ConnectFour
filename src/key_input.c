@@ -29,6 +29,10 @@ int read_key(void) {
     if (c == 'q' || c == 'Q') return KEY_QUIT;
     if (c == 'a' || c == 'A') return KEY_LEFT;
     if (c == 'd' || c == 'D') return KEY_RIGHT;
+    if (c == 'p' || c == 'P') return KEY_POWER;
+    if (c == '1') return KEY_1;
+    if (c == '2') return KEY_2;
+    if (c == '3') return KEY_3;
 
     if (c == 27) { // escape or arrow key
         int c1 = read_byte_timeout();

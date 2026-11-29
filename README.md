@@ -22,4 +22,8 @@ The purpose of creating Connect Four in C is to showcase our C programming knowl
 - Each player alternates dropping a disc.
 - The game continues until a player has four in a row (connect four) vertically, horizontally, or diagonally.
 - Game is a draw if the entire board is filled and there is no connect four.
-- Players may use abilities to freeze a column, rotate the board, or delete a column.
+- Press P on your turn to use a powerup, then press 1, 2, or 3:
+  1. Rotate the board left or right.
+  2. Pop the bottom disc out of a column.
+  3. Freeze a column so your opponent cannot drop into it on their next turn.
+- Each player can use each powerup once per game, and using one takes your turn.
