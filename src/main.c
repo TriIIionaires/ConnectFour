@@ -135,7 +135,6 @@ int main() {
         else
             player--;
     }
-  }
 }
 if(!playAgain)
     break;
@@ -145,6 +144,7 @@ printf("\nPlay again? (y/n): ");
 fflush(stdout);
 
 int choice = read_key();
+printf("%c\n", choice);
 
 if(choice != 'y' && choice != 'Y')
     playAgain = 0;
