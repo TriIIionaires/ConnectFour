@@ -14,7 +14,6 @@
 #endif
 
 int main() {
-
     enable_raw_mode();
     printf("\033[2J\033[H"); // clear terminal
 
@@ -42,16 +41,20 @@ int main() {
         tcflush(STDIN_FILENO, TCIFLUSH);     // discard keys pressed during the animation
         if (row < 0) continue;               // column full, ask again
 
-        int result = check_grid(grid, row, col);
-        if (result != 0) { // check win condition
-            printf("Player %d wins!\n", player);
+        int result = check_grid(grid, row, col); // 1 = win, 0 = draw, -1 = nothing
+        if (result == 1) { // check win condition
+            printf("         Player %d wins!\n", player);
             break;
-        }
-        else { // switch turns
-            if (player == 1) {player++;}
-            else {player--;}
+        } else if (result == 0) {
+            printf("           Draw game!\n");
+            break;
+        } else { // switch turns
+            if (player == 1)
+                player++;
+            else 
+                player--;
         }
     }
-
+    
     return 0;
 }

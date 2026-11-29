@@ -110,5 +110,17 @@ int check_grid(int grid[6][7], int origin_row, int origin_col) {
         }
     }
 
-    return 0;
+    // Tie check
+    int filledCols = 0;
+
+    for (int col = 0; col < 7; col++) {
+        if (grid[0][col] != 0)
+            filledCols++;
+    }
+
+    if (filledCols >= 7) {
+        return 0;
+    }
+
+    return -1;
 }

@@ -9,7 +9,7 @@
 static int cursor_col = 3; // start in the middle
 
 static void print_key(const char *label, int highlighted) {
-    printf("%s %s " RESET "  ", highlighted ? INVERT : "", label);
+    printf(" %s%s" RESET "  ", highlighted ? INVERT : "", label);
 }
 
 // shows the keys under the legend, highlights the one pressed
