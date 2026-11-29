@@ -12,6 +12,7 @@
 #include "select_column.h"
 #include "freeze.h"
 #include "ability.h"
+#include "reset_animation.h"
 
 #ifdef _WIN32
 #include <windows.h>
