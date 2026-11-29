@@ -19,6 +19,9 @@
 
 int main() {
     enable_raw_mode();
+
+    int playAgain = 1;
+    while (playAgain) {
     printf("\033[2J\033[H"); // clear terminal
 
     // 0 = empty, 1 = red disc, 2 = yellow disc
@@ -27,9 +30,10 @@ int main() {
 
     const char *message = ""; // shown once in front of the next prompt
     int player = 1;
+    int gameOver = 0;
     print_grid(&grid);
 
-    while (1) {
+    while (!gameOver) {
         printf("\0337");
         printf("\033[%d;%dH%s", 4, grid.cols == 7 ? 47 : 43, player == 1 ? "(Turn)" : "      ");
         printf("\033[%d;%dH%s", 5, grid.cols == 7 ? 47 : 43, player == 2 ? "(Turn)" : "      ");
@@ -73,16 +77,20 @@ int main() {
 
             if ((resultP1 == 1 && resultP2 == 1) || resultP1 == 0 || resultP2 == 0) {
                 printf("  Draw game!\n");
-                break;
+                gameOver = 1;
             } else if (resultP1 == 1) {
                 printf("  Player 1 wins!\n");
-                break;
+                gameOver = 1;
             } else if (resultP2 == 1) {
                 printf("  Player 2 wins!\n");
-                break;
+                gameOver = 1;
             }
         } else {
-            if (col < 0) break; // q pressed (or input closed)
+            if (col < 0) {
+                gameOver = 1;
+                playAgain = 0;
+                break;// q pressed (or input closed)
+            }
 
             if (isFrozenFor(&grid, col, player)) {
                 message = "Frozen! ";
@@ -99,20 +107,32 @@ int main() {
             int result = check_grid(&grid, row, col); // 1 = win, 0 = draw, -1 = nothing
             if (result == 1) { // check win condition
                 printf("  Player %d wins!\n", player);
-                break;
+                gameOver = 1;
             } else if (result == 0) {
                 printf("  Draw game!\n");
-                break;
+                GameOver = 1;
             }
         }
 
-        // switch turns
+      if(!gameOver){  // switch turns
         tickFreeze(&grid, player);
+       
         if (player == 1)
             player++;
         else
             player--;
     }
+}
+if(!playAgain)
+    break;
 
+printf("\nPlay again? (y/n): ");
+fflush(stdout);
+
+int choice = read_key();
+
+if(choice != 'y' && choice != 'Y')
+    playAgain = 0;
+    }
     return 0;
 }
