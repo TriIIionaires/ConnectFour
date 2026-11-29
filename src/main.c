@@ -44,8 +44,39 @@ int main() {
             int turn_used = use_ability(&grid, player, used[player - 1], &message);
             tcflush(STDIN_FILENO, TCIFLUSH);
             if (!turn_used) continue; // backed out, same player goes again
+            
+            int resultP1 = -1; // 1 = win, 0 = draw, -1 = nothing
+            int resultP2 = -1;
+            for (int r = 0; r < grid.rows; r++) {
+                for (int c = 0; c < grid.cols; c++) {
+                    if (grid.cells[r][c] != 0) {
+                        int result = check_grid(&grid, r, c);
 
-            // TODO: check the entire grid
+                        if (result == 1) {
+                            if (grid.cells[r][c] == 1) {
+                                resultP1 = 1;
+                            } else {
+                                resultP2 = 1;
+                            }
+                        } else if (result == 0) {
+                            resultP1 = 0;
+                            resultP2 = 0;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if ((resultP1 == 1 && resultP2 == 1) || resultP1 == 0 || resultP2 == 0) {
+                printf("           Draw game!\n");
+                break;
+            } else if (resultP1 == 1) {
+                printf("         Player 1 wins!\n");
+                break;
+            } else if (resultP2 == 1) {
+                printf("         Player 2 wins!\n");
+                break;
+            }
         } else {
             if (col < 0) break; // q pressed (or input closed)
 
