@@ -17,7 +17,7 @@ void animateFreeze(Grid *grid)
 
     printf("\n");
     printf("*******************\n");
-    printf("*     FREEZE!     *\n);
+    printf("*     FREEZE!     *\n");
     printf("* COLUMN %d FROZEN *\n", grid->frozenCol + 1);
     printf("*******************\n");
 
