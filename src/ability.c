@@ -76,7 +76,10 @@ static int use_freeze(Grid *grid, int player, const char **message) {
         *message = "Can't freeze it! ";
         return 0;
     }
-
+    animateFreeze(grid);
+   
+    redraw(grid);
+    
     return 1;
 }
 
