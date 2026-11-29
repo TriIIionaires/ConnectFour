@@ -17,32 +17,7 @@
 #include <windows.h>
 #endif
 
-
-
 int main() {
-    int abilityP1;
-    int abilityP2;
-
-    printf("---------- ABILITIES ----------\n1) Rotate grid\n2) Pop column\n3) Freeze column\n");
-
-    while (1) {
-        printf("Player 1 select your ability: ");
-        scanf("%d", &abilityP1);
-
-        if (abilityP1 >= 1 && abilityP1 <= 3) break;
-        
-        printf("Invalid option. Enter an integer between 1 and 3.\n");
-    }
-
-    while (1) {
-        printf("Player 2 select your ability: ");
-        scanf("%d", &abilityP2);
-
-        if (abilityP2 >= 1 && abilityP2 <= 3) break;
-
-        printf("Invalid option. Enter an integer between 1 and 3.\n");
-    }
-
     enable_raw_mode();
     printf("\033[2J\033[H"); // clear terminal
 
