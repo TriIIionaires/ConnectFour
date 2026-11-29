@@ -6,6 +6,7 @@
 #define SELECT_QUIT  -1
 #define SELECT_POWER -2
 
-int select_column(Grid *grid, int player, char *symbol);
+void draw_controls(Grid *grid, int pressed, int mode, int player);
+int select_column(Grid *grid, int player, int mode, char *symbol);
 
 #endif

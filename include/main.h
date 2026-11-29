@@ -3,6 +3,7 @@
 
 typedef struct {
     int cells[7][7];
+    int used[2][3];
     int rows;
     int cols;
     int frozenCol; // column that is frozen

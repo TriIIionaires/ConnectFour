@@ -25,23 +25,27 @@ int main() {
     Grid grid = {.rows = 6, .cols = 7};
     clearFreeze(&grid);
 
-    int used[2][ABILITY_COUNT] = {{0}}; // which powerups each player has spent
     const char *message = ""; // shown once in front of the next prompt
     int player = 1;
     print_grid(&grid);
 
     while (1) {
+        printf("\0337");
+        printf("\033[%d;%dH%s", 4, grid.cols == 7 ? 47 : 43, player == 1 ? "(Turn)" : "      ");
+        printf("\033[%d;%dH%s", 5, grid.cols == 7 ? 47 : 43, player == 2 ? "(Turn)" : "      ");
+        printf("\0338");
+
         if (grid.frozenTurnsLeft > 0 && grid.frozenFor == player)
-            printf("[Col %d frozen] ", grid.frozenCol + 1);
-        printf("%sPlayer %d: pick column (P powerup, q quit): ", message, player);
+            printf("  [Col %d frozen]", grid.frozenCol + 1);
+        printf("  %sPlayer %d: pick column or use powerup", message, player);
         fflush(stdout); // the prompt has no newline, so flush it
         message = "";
 
-        int col = select_column(&grid, player, "●"); // column, SELECT_QUIT, or SELECT_POWER
+        int col = select_column(&grid, player, 0, "●"); // column, SELECT_QUIT, or SELECT_POWER
         printf("\r\033[2K"); // erase the prompt line
 
         if (col == SELECT_POWER) {
-            int turn_used = use_ability(&grid, player, used[player - 1], &message);
+            int turn_used = use_ability(&grid, player, grid.used[player - 1], &message);
             tcflush(STDIN_FILENO, TCIFLUSH);
             if (!turn_used) continue; // backed out, same player goes again
             
@@ -68,13 +72,13 @@ int main() {
             }
 
             if ((resultP1 == 1 && resultP2 == 1) || resultP1 == 0 || resultP2 == 0) {
-                printf("           Draw game!\n");
+                printf("  Draw game!\n");
                 break;
             } else if (resultP1 == 1) {
-                printf("         Player 1 wins!\n");
+                printf("  Player 1 wins!\n");
                 break;
             } else if (resultP2 == 1) {
-                printf("         Player 2 wins!\n");
+                printf("  Player 2 wins!\n");
                 break;
             }
         } else {
@@ -94,10 +98,10 @@ int main() {
 
             int result = check_grid(&grid, row, col); // 1 = win, 0 = draw, -1 = nothing
             if (result == 1) { // check win condition
-                printf("         Player %d wins!\n", player);
+                printf("  Player %d wins!\n", player);
                 break;
             } else if (result == 0) {
-                printf("           Draw game!\n");
+                printf("  Draw game!\n");
                 break;
             }
         }

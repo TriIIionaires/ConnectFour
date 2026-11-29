@@ -9,7 +9,7 @@
 #define YELLOW   "\033[1;93m"
 
 // Number of terminal lines one print_grid() call occupies (used to redraw in place)
-#define GRID_LINES 27
+#define GRID_LINES 15
 
 void print_grid(Grid *grid);
 

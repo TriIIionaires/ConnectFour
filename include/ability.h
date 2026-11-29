@@ -1,6 +1,5 @@
 #ifndef ABILITY_H
 #define ABILITY_H
-
 #include "main.h"
 
 #define ABILITY_COUNT 3 // 1 = rotate, 2 = pop, 3 = freeze

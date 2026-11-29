@@ -9,19 +9,56 @@
 
 static int cursor_col = 3; // start in the middle
 
-static void print_key(const char *label, int highlighted) {
-    printf(" %s%s" RESET "  ", highlighted ? INVERT : "", label);
+static void print_key(const char *label, int highlighted, int row, int col) {
+    printf("\033[%d;%dH", row, col);
+
+    for (int i = 0; i < 18; i++) {
+        printf(" ");
+    }
+
+    printf("\033[%d;%dH", row, col);
+    printf("%s%s" RESET, highlighted ? INVERT : "", label);
 }
 
 // shows the keys under the legend, highlights the one pressed
-static void draw_keys(int pressed) {
+void draw_controls(Grid *grid, int pressed, int mode, int player) {
     printf("\0337"); // save cursor
-    printf("\033[1A\r\033[2K  "); // go up one line and clear it
 
-    print_key("← Left", pressed == KEY_LEFT);
-    print_key("→ Right", pressed == KEY_RIGHT);
-    print_key("↵ Enter", pressed == KEY_ENTER);
-    print_key("P Powerup", pressed == KEY_POWER);
+    int controls_col = grid->cols == 7 ? 36 : 32;
+
+    if (mode == 0) { // Pick column controls
+        print_key("← Left", pressed == KEY_LEFT, 8, controls_col);
+        print_key("→ Right", pressed == KEY_RIGHT, 9, controls_col);
+        print_key("↵ Enter", pressed == KEY_ENTER, 10, controls_col);
+        print_key("p Powerup", pressed == KEY_POWER, 11, controls_col);
+        print_key("q Quit", pressed == KEY_QUIT, 12, controls_col);
+    } else if (mode == 1) { // Powerup controls
+        char buffer[100];
+
+        snprintf(buffer, sizeof(buffer), "1 Rotate%s", grid->used[player - 1][0] ? " (Used)" : "");
+        print_key(buffer, pressed == KEY_1, 8, controls_col);
+
+        snprintf(buffer, sizeof(buffer), "2 Pop%s", grid->used[player - 1][1] ? " (Used)" : "");
+        print_key(buffer, pressed == KEY_2, 9, controls_col);
+
+        snprintf(buffer, sizeof(buffer), "3 Freeze%s", grid->used[player - 1][2] ? " (Used)" : "");
+        print_key(buffer, pressed == KEY_3, 10, controls_col);
+
+        print_key("q Back", pressed == KEY_QUIT, 11, controls_col);
+        print_key("", 0, 12, controls_col);
+    } else if (mode == 2) { // Rotate controls
+        print_key("← Counter CW", pressed == KEY_LEFT, 8, controls_col);
+        print_key("→ Clockwise", pressed == KEY_RIGHT, 9, controls_col);
+        print_key("q Back", pressed == KEY_QUIT, 10, controls_col);
+        print_key("", 0, 11, controls_col);
+        print_key("", 0, 12, controls_col);
+    } else if (mode == 3 || mode == 4) { // Pop and freeze controls
+        print_key("← Left", pressed == KEY_LEFT, 8, controls_col);
+        print_key("→ Right", pressed == KEY_RIGHT, 9, controls_col);
+        print_key("↵ Enter", pressed == KEY_ENTER, 10, controls_col);
+        print_key("q Back", pressed == KEY_QUIT, 11, controls_col);
+        print_key("", 0, 12, controls_col);
+    }
 
     printf("\0338"); // restore cursor
     fflush(stdout);
@@ -39,8 +76,8 @@ static void draw_cursor(Grid *grid, int player, int show, char *symbol) {
     fflush(stdout);
 }
 
-int select_column(Grid *grid, int player, char *symbol) {
-    draw_keys(KEY_UNKNOWN);
+int select_column(Grid *grid, int player, int mode, char *symbol) {
+    draw_controls(grid, KEY_UNKNOWN, mode, player);
 
     // rotating can shrink the board, so keep the cursor on it
     if (cursor_col >= grid->cols) cursor_col = grid->cols - 1;
@@ -54,11 +91,11 @@ int select_column(Grid *grid, int player, char *symbol) {
 
         if (key == KEY_SPACE) key = KEY_ENTER;
 
-        if (key == KEY_LEFT || key == KEY_RIGHT || key == KEY_ENTER || key == KEY_POWER) {
+        if (key == KEY_LEFT || key == KEY_RIGHT || key == KEY_ENTER || key == KEY_POWER || key == KEY_QUIT) {
             draw_cursor(grid, player, 1, symbol);
-            draw_keys(key); // flash the key
+            draw_controls(grid, key, mode, player); // flash the key
             usleep(150000);
-            draw_keys(KEY_UNKNOWN);
+            draw_controls(grid, KEY_UNKNOWN, mode, player);
         }
 
         if (key == KEY_ENTER) {
