@@ -49,7 +49,7 @@ static int use_rotate(Grid *grid) {
 static int use_pop(Grid *grid, int player, const char **message) {
     prompt("Pop: choose a column (q = back): ");
 
-    int col = select_column(grid, player);
+    int col = select_column(grid, player, "↓");
     if (col < 0) return 0;
 
     if (!popOut(grid, col)) {
@@ -64,7 +64,7 @@ static int use_pop(Grid *grid, int player, const char **message) {
 static int use_freeze(Grid *grid, int player, const char **message) {
     prompt("Freeze: choose a column (q = back): ");
 
-    int col = select_column(grid, player);
+    int col = select_column(grid, player, "↓");
     if (col < 0) return 0;
 
     int opponent = 3 - player;

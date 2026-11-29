@@ -37,7 +37,7 @@ int main() {
         fflush(stdout); // the prompt has no newline, so flush it
         message = "";
 
-        int col = select_column(&grid, player); // column, SELECT_QUIT, or SELECT_POWER
+        int col = select_column(&grid, player, "●"); // column, SELECT_QUIT, or SELECT_POWER
         printf("\r\033[2K"); // erase the prompt line
 
         if (col == SELECT_POWER) {
