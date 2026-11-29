@@ -13,7 +13,7 @@
 #include "freeze.h"
 #include "ability.h"
 #include "reset_animation.h"
-
+#include "key_input.h"
 #ifdef _WIN32
 #include <windows.h>
 #endif
