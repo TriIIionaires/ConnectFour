@@ -41,7 +41,7 @@ int main() {
         printf("\033[%d;%dH%s", 4, grid.cols == 7 ? 47 : 43, player == 1 ? "(Turn)" : "      ");
         printf("\033[%d;%dH%s", 5, grid.cols == 7 ? 47 : 43, player == 2 ? "(Turn)" : "      ");
         printf("\0338");
-    }
+    
         if (grid.frozenTurnsLeft > 0 && grid.frozenFor == player)
             printf("  [Col %d frozen]", grid.frozenCol + 1);
         printf("  %sPlayer %d: pick column or use powerup", message, player);
@@ -80,12 +80,18 @@ int main() {
 
             if ((resultP1 == 1 && resultP2 == 1) || resultP1 == 0 || resultP2 == 0) {
                 printf("  Draw game!\n");
+                fflush(stdout);
+                usleep(1000000);
                 gameOver = 1;
             } else if (resultP1 == 1) {
                 printf("  Player 1 wins!\n");
+                fflush(stdout);
+                usleep(1000000);
                 gameOver = 1;
             } else if (resultP2 == 1) {
                 printf("  Player 2 wins!\n");
+                fflush(stdout);
+                usleep(1000000);
                 gameOver = 1;
             }
         } else {
@@ -129,6 +135,7 @@ int main() {
         else
             player--;
     }
+  }
 }
 if(!playAgain)
     break;
