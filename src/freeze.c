@@ -1,11 +1,40 @@
-#include "main.h"
-#include "freeze.h"
 #include <stdio.h>
 #include <unistd.h>
+
+#include "main.h"
+#include "freeze.h"
 #include "print_grid.h"
 
 #define noCol -1
 
+void animateFreeze(Grid *grid)
+{
+    if(grid->frozenCol < 0)
+        return;
+    for(int flash = 0; flash < 3; flash++)
+{
+    printf(BLUE BOLD);
+
+    printf("\n");
+    printf("*******************\n");
+    printf("*     FREEZE!     *\n);
+    printf("* COLUMN %d FROZEN *\n", grid->frozenCol + 1);
+    printf("*******************\n");
+
+    printf(RESET);
+
+    fflush(stdout);
+
+    usleep(200000);
+    
+    printf("\033[5A");
+    printf("\033[J");
+
+    fflush(stdout);
+
+    usleep(200000);
+    }
+}
 void clearFreeze(Grid *grid) {
     grid->frozenCol = noCol;
     grid->frozenFor = 0;
