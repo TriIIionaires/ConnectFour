@@ -26,7 +26,9 @@ int main() {
     printf("\033[2J\033[H"); // clear terminal
 
     // 0 = empty, 1 = red disc, 2 = yellow disc
-    Grid grid = {.rows = 6, .cols = 7};
+    Grid grid = {0};
+    grid.rows = 6;
+    grid.cols = 7;
     clearFreeze(&grid);
 
     const char *message = ""; // shown once in front of the next prompt
@@ -39,7 +41,7 @@ int main() {
         printf("\033[%d;%dH%s", 4, grid.cols == 7 ? 47 : 43, player == 1 ? "(Turn)" : "      ");
         printf("\033[%d;%dH%s", 5, grid.cols == 7 ? 47 : 43, player == 2 ? "(Turn)" : "      ");
         printf("\0338");
-
+    }
         if (grid.frozenTurnsLeft > 0 && grid.frozenFor == player)
             printf("  [Col %d frozen]", grid.frozenCol + 1);
         printf("  %sPlayer %d: pick column or use powerup", message, player);
@@ -108,14 +110,18 @@ int main() {
             int result = check_grid(&grid, row, col); // 1 = win, 0 = draw, -1 = nothing
             if (result == 1) { // check win condition
                 printf("  Player %d wins!\n", player);
+                fflush(stdout);
+                usleep(1000000);
                 gameOver = 1;
             } else if (result == 0) {
-                printf("  Draw game!\n");
-                GameOver = 1;
+                printf("  Draw game!\n"); 
+                fflush(stdout);
+                usleep(1000000);
+                gameOver = 1;
             }
         }
 
-      if(!gameOver){  // switch turns
+      if(!gameOver) {  // switch turns
         tickFreeze(&grid, player);
        
         if (player == 1)
