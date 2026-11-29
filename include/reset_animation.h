@@ -1,4 +1,4 @@
-#indef RESET_ANIMATION_H
+#ifndef RESET_ANIMATION_H
 #define RESET_ANIMATION_H
 
 #include "main.h"
