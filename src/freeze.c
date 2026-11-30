@@ -70,7 +70,9 @@ int freezeColumn(Grid *grid, int col, int victim, int turns) {
 }
 
 int isFrozenFor(const Grid *grid, int col, int player) {
-    return grid->frozenTurnsLeft > 0 && grid->frozenCol == col && grid->frozenFor == player;
+    return grid->frozenTurnsLeft > 0 && 
+           grid->frozenCol == col && 
+           grid->frozenFor == player;
 }
 
 //Call this when a player finishes their turn
