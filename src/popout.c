@@ -33,6 +33,7 @@ int popOut(Grid *grid, int col) {
     return 1;
 }
 
+//this was just a tester method to see if the ability would actually work, shouldn't be working now thanks to #ifdef
 #ifdef abilityTest
 int main(void) {
   const char *start[6] = {
