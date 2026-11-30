@@ -11,11 +11,13 @@ enum Key {
     KEY_RIGHT,
     KEY_UP,
     KEY_DOWN,
-    KEY_QUIT,
-    KEY_POWER,
+    KEY_Q,
+    KEY_P,
     KEY_1,
     KEY_2,
-    KEY_3
+    KEY_3,
+    KEY_Y,
+    KEY_N
 };
 
 // waits for a keypress and returns its key code

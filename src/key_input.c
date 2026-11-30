@@ -22,17 +22,19 @@ static int read_byte_timeout(void) {
 int read_key(void) {
     unsigned char c;
 
-    if (read(STDIN_FILENO, &c, 1) != 1) return KEY_QUIT;
+    if (read(STDIN_FILENO, &c, 1) != 1) return KEY_Q;
 
     if (c == '\n' || c == '\r') return KEY_ENTER;
     if (c == ' ') return KEY_SPACE;
-    if (c == 'q' || c == 'Q') return KEY_QUIT;
+    if (c == 'q' || c == 'Q') return KEY_Q;
     if (c == 'a' || c == 'A') return KEY_LEFT;
     if (c == 'd' || c == 'D') return KEY_RIGHT;
-    if (c == 'p' || c == 'P') return KEY_POWER;
+    if (c == 'p' || c == 'P') return KEY_P;
     if (c == '1') return KEY_1;
     if (c == '2') return KEY_2;
     if (c == '3') return KEY_3;
+    if (c == 'y') return KEY_Y;
+    if (c == 'n') return KEY_N;
 
     if (c == 27) { // escape or arrow key
         int c1 = read_byte_timeout();

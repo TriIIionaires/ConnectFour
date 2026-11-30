@@ -7,34 +7,33 @@
 
 #define noCol -1
 
-void animateFreeze(Grid *grid)
-{
-    if(grid->frozenCol < 0)
-        return;
-    for(int flash = 0; flash < 3; flash++)
-{
-    printf(BLUE BOLD);
+void animateFreeze(Grid *grid) {
+    if (grid->frozenCol < 0) return;
 
-    printf("\n");
-    printf("*******************\n");
-    printf("*     FREEZE!     *\n");
-    printf("* COLUMN %d FROZEN *\n", grid->frozenCol + 1);
-    printf("*******************\n");
+    for(int flash = 0; flash < 3; flash++) {
+        printf(BLUE BOLD);
 
-    printf(RESET);
+        printf("\n");
+        printf("*******************\n");
+        printf("*     FREEZE!     *\n");
+        printf("* COLUMN %d FROZEN *\n", grid->frozenCol + 1);
+        printf("*******************\n");
 
-    fflush(stdout);
+        printf(RESET);
 
-    usleep(200000);
-    
-    printf("\033[5A");
-    printf("\033[J");
+        fflush(stdout);
 
-    fflush(stdout);
+        usleep(200000);
+        
+        printf("\033[5A");
+        printf("\033[J");
 
-    usleep(200000);
+        fflush(stdout);
+
+        usleep(200000);
     }
 }
+
 void clearFreeze(Grid *grid) {
     grid->frozenCol = noCol;
     grid->frozenFor = 0;

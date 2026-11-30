@@ -34,7 +34,7 @@ static int use_rotate(Grid *grid, int player) {
 
         if (key == KEY_LEFT) dir = COUNTERCLOCKWISE;
         else if (key == KEY_RIGHT) dir = CLOCKWISE;
-        else if (key == KEY_QUIT || key == KEY_ESCAPE) return 0;
+        else if (key == KEY_Q || key == KEY_ESCAPE) return 0;
         else continue;
 
         clearFreeze(grid); // column numbers mean something else after rotating
@@ -103,7 +103,7 @@ int use_ability(Grid *grid, int player, int used[ABILITY_COUNT], const char **me
             choice = 1;
         else if (key == KEY_3) 
             choice = 2;
-        else if (key == KEY_QUIT || key == KEY_ESCAPE || key == KEY_POWER) {
+        else if (key == KEY_Q || key == KEY_ESCAPE || key == KEY_P) {
             printf("\r\033[2K");
             fflush(stdout);
             return 0;
