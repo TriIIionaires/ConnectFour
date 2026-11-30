@@ -27,6 +27,19 @@ int check_grid(Grid *grid, int origin_row, int origin_col) {
         }
     }
 
+    for (int row = origin_row - 1; row >= 0; row--) {
+        int value = cells[row][origin_col];
+
+        if (value != 0 && value == disc) {
+            vertical_count++;
+
+            if (vertical_count >= 4)
+                return 1;
+        } else {
+            break;
+        }
+    }
+
     // Horizontal check
     int horizontal_count = 1;
 
