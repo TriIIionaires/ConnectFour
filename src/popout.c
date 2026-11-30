@@ -1,5 +1,5 @@
 // Anden Beers, Jadon Malvar, Joshua Ngo, Manraj Singh, Sam Bawa
-#include <stdio.h>
+
 #include "main.h"
 #include "popout.h"
 #include "rotate.h"
