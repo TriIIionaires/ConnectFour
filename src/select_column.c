@@ -91,6 +91,7 @@ int select_column(Grid *grid, int player, int mode, char *symbol) {
 
     while (1) {
         draw_cursor(grid, player, 1, symbol);
+        wait_key_flashing(grid);
         int key = read_key();
 
         if (key == KEY_LEFT)  cursor_col = (cursor_col + grid->cols - 1) % grid->cols; // wrap around

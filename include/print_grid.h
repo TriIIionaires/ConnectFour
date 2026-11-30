@@ -13,5 +13,6 @@
 #define GRID_LINES 15
 
 void print_grid(Grid *grid);
+void wait_key_flashing(Grid *grid);
 
 #endif
