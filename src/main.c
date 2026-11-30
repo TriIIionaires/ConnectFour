@@ -128,8 +128,15 @@ int main() {
             }
 
             if(!gameOver) {  // switch turns
+                int wasFrozen = grid.frozenTurnsLeft > 0;
                 tickFreeze(&grid, player);
-            
+
+                if (wasFrozen && grid.frozenTurnsLeft == 0) { // freeze ended, redraw without the blue
+                    printf("\033[%dA", grid.cols == 7 ? GRID_LINES : GRID_LINES + 2);
+                    print_grid(&grid);
+                    fflush(stdout);
+                }
+
                 if (player == 1)
                     player++;
                 else
@@ -139,6 +146,7 @@ int main() {
 
         if(!playAgain) break;
 
+        clearFreeze(&grid); // no blue column during the reset
         animateReset(&grid);
         printf("\r\033[2K");
         printf("  Play again? (y/n)");
