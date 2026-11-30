@@ -23,14 +23,14 @@ void animateFreeze(Grid *grid) {
 
         fflush(stdout);
 
-        usleep(200000);
+        usleep(300000);
         
         printf("\033[5A");
         printf("\033[J");
 
         fflush(stdout);
 
-        usleep(200000);
+        usleep(300000);
     }
 }
 

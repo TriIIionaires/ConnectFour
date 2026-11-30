@@ -33,8 +33,8 @@ int read_key(void) {
     if (c == '1') return KEY_1;
     if (c == '2') return KEY_2;
     if (c == '3') return KEY_3;
-    if (c == 'y') return KEY_Y;
-    if (c == 'n') return KEY_N;
+    if (c == 'y' || c == 'Y') return KEY_Y;
+    if (c == 'n' || c == 'N') return KEY_N;
 
     if (c == 27) { // escape or arrow key
         int c1 = read_byte_timeout();
