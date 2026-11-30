@@ -16,7 +16,6 @@ int drop_chip(Grid *grid, int drop_col, int player) {
         cells[i][col] = player;
         i++;
 
-        // this is our way of refeshing the board unless someone has a better idea
         printf("\033[%dA", grid->cols == 7 ? GRID_LINES : GRID_LINES + 2); // move back to the top of the board
         print_grid(grid); // redraw it over the previous frame
         fflush(stdout);
