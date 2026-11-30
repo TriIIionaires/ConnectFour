@@ -75,6 +75,7 @@ int askDirection(flipDirection *dir) {
     }
 }
 
+//This was just a tester method to see if the ability runs, however with the #ifdef, it shouldn't run at all
 #ifdef abilityTest
 int main(void) {
   // Sample 6x7 board, row 0 is the top
